@@ -1,0 +1,265 @@
+/* 
+   1. VARIABLES & RESET
+   (Les couleurs et réglages de base)
+*/
+:root {
+    --primaire: #2563EB;   /* Bleu principal (utilisé pour les titres, boutons) */
+    --bg-body: #F0F4FC;   /* Fond de la page (bleu très pâle pour ne pas éblouir) */
+    --white: #FFFFFF;     /* Blanc pur */
+    --text-dark: #1E293B; /* Texte principal (gris très foncé, plus doux que le noir) */
+    --text-grey: #64748B; /* Texte secondaire (légendes, sous-titres) */
+    --green: #22C55E;     /* Indicateur de bonne qualité */
+    --orange: #F59E0B;    /* Indicateur moyen */
+    --red: #EF4444;       /* Indicateur mauvais */
+}
+
+/* Le "Reset" : On enlève les marges par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Empêche les bordures d'agrandir les boîtes */
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    padding-bottom: 50px; /* Espace en bas pour ne pas coller au bord */
+}
+
+/* --- Structure Générale --- */
+.container {
+    width: 100%;      /* Prend toute la largeur disponible */
+    max-width: none;  /* Annule la limite des 1200px */
+    padding: 0 40px;  /* Ajoute un espace à gauche et à droite pour ne pas coller aux bords */
+}
+
+/* 2. BARRE DE NAVIGATION */
+.nav {
+    display: flex; /* Active Flexbox pour aligner Logo et Liens */
+    justify-content: space-between; /* Écarte les éléments au maximum */
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #F1F5F9; /* Ligne grise discrète */
+}
+
+.nav-lien {
+    display: flex;
+    gap: 10px; /* Espace de 10px entre chaque bouton */
+    margin-left: auto;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--primaire);
+    display: flex;
+    align-items: center;
+}
+
+/* Style des boutons du menu */
+.nav-btn {
+    text-decoration: none; /* Enlève le soulignement bleu moche */
+    color: var(--text-dark);
+    padding: 8px 16px;
+    border-radius: 20px; /* Arrondit les bords */
+    border: 1px solid #E2E8F0;
+    transition: 0.3s; /* Animation douce au survol */
+}
+
+/* Effet quand on passe la souris OU quand le bouton est actif */
+.nav-btn:hover, .nav-btn.active {
+    background-color: var(--text-dark);
+    color: var(--white);
+    border-color: var(--text-dark);
+}
+
+/* =========================================
+   3. EN-TÊTE DE PAGE (TITRE)
+   ========================================= */
+.titre {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titre h1 {
+    font-size: 2rem;
+    color: #1E3A8A; /* Bleu foncé */
+    margin-bottom: 10px;
+}
+
+.titre p {
+    color: var(--text-grey);
+}
+
+/* =========================================
+   4. CARTES DE STATISTIQUES (GRID)
+   ========================================= */
+.stats-grille {
+    display: grid; /* Active le mode Grille */
+    grid-template-columns: repeat(3, 1fr); /* Crée 3 colonnes de taille égale */
+    gap: 20px; /* Espace entre les cartes */
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02); /* Légère ombre pour le relief */
+}
+
+.stat-titre {
+    color: var(--text-grey);
+    margin-bottom: 10px;
+}
+
+.stat-valeur {
+    font-size: 1.5rem; /* Texte très gros pour le chiffre */
+    font-weight: 700;  /* Gras */
+    color: var(--text-dark);
+}
+
+/* =========================================
+   5. ZONE PRINCIPALE (CARTE + SIDEBAR)
+   ========================================= */
+.principal {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* La colonne 1 (Carte) est 2x plus large que la colonne 2 */
+    gap: 20px;
+    align-items: start; /* Empêche la sidebar de s'étirer en hauteur */
+}
+
+/* Le cadre qui contient l'image de la carte */
+.carte {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    border: 2px dashed #CBD5E1; /* Bordure en pointillés */
+    
+    /* Centrage de l'image dans la boîte */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carte img {
+    max-width: 100%; /* L'image ne dépasse jamais de sa boîte */
+    height: auto;    /* Garde les proportions */
+    border-radius: 8px;
+}
+
+/* =========================================
+   6. BARRE LATÉRALE (LÉGENDE & VILLES)
+   ========================================= */
+.cote {
+    display: flex;
+    flex-direction: column; /* Empile les éléments verticalement */
+    gap: 20px;
+}
+
+.legend-titre {
+    font-weight: 600;
+    color: var(--primaire);
+    margin-bottom: 15px;
+}
+
+.legende {
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--text-grey);
+}
+
+/* Liste des villes */
+.ville {
+    display: flex;
+    justify-content: space-between; /* Nom à gauche, Carré couleur à droite */
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #F1F5F9; /* Petit trait de séparation */
+}
+
+.info-ville {
+    display: flex;
+    flex-direction: column;
+}
+
+.nom-ville { 
+    font-weight: 500;
+}
+
+.score-ville { 
+    font-size: 0.8rem; 
+    color: var(--text-grey);
+}
+
+/* =========================================
+   7. PAGE CONSEILS & SOURCES
+   ========================================= */
+.grille-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes égales */
+    gap: 20px;
+}
+
+.grille-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes égales */
+    gap: 20px;
+}
+
+/* Boîte d'information jaune */
+.info {
+    background: #FEF9C3;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid var(--orange); /* Barre orange décorative à gauche */
+    color: #854D0E;
+    font-size: 0.9rem;
+    margin-top: 30px;
+}
+
+/* Bannière bleue en bas des conseils */
+.baniere-bleu {
+    background: var(--primaire);
+    color: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    margin-top: 40px;
+    text-align: center;
+    
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Correction : utilisation du nouveau nom de classe */
+.baniere-bleu h4 {
+    margin-bottom: 10px; 
+    opacity: 0.9; 
+    font-weight: 400; 
+    font-size: 0.9rem; 
+}
+
+.baniere-bleu p { 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+}
+
+.info-conseil {
+    font-size: 0.9rem; 
+    color: var(--text-grey);
+}
+
+/* Petits carrés bleus pour les icônes */
+.icon {
+    background: #DBEAFE;
+    color: var(--primaire);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex; /* Flexbox pour centrer l'émoji dans le carré */
+    align-items: center;
+    justify-content: center;
+}

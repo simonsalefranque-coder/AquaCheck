@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AquaCheck - Qualité de l'Eau Mondiale</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<!-- ligne du haut (logo et lien pour les autres pages) -->
+     <div class="nav">
+        <div class="logo">💧 AquaCheck</div>
+        <div class="nav-lien">
+            <a href="./index.html" class="nav-btn active">Accueil</a>
+            <a href="./regions/europe.html" class="nav-btn">Europe</a>
+            <a href="./regions/asie.html" class="nav-btn">Asie</a>
+            <a href="./regions/amerique-nord.html" class="nav-btn">Am. Nord</a>
+            <a href="./regions/afrique.html" class="nav-btn">Afrique</a>
+            <a href="./regions/amerique-sud.html" class="nav-btn">Am. Sud</a>
+            <a href="./regions/oceanie.html" class="nav-btn">Océanie</a>
+            <a href="./conseils.html" class="nav-btn">Conseils</a>
+            <a href="./sources.html" class="nav-btn">Sources</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- titre principal de la page -->
+        <header class="titre">
+            <h1>🌐 Qualité de l'Eau Mondiale</h1>
+            <p>Explorez la qualité de l'eau à travers le monde.</p>
+        </header>
+        <!-- premiere ligne de grille -->
+        <div class="stats-grille">
+            <div class="card">
+                <p class="stat-titre">📈 Qualité Moyenne Mondiale</p>
+                <p class="stat-valeur">67/100</p>
+            </div>
+            <div class="card">
+                <p class="stat-titre">📊 Villes Surveillées</p>
+                <p class="stat-valeur">38 villes</p>
+            </div>
+            <div class="card">
+                <p class="stat-titre">💡 Conseils Disponibles</p>
+                <a href="conseils.html">Voir les conseils →</a>
+            </div>
+        </div>
+        <!-- ligne principale avec la carte -->
+        <div class="principal">
+            <div class="carte">
+                <img src="./photos/monde.png" alt="Carte Mondiale Qualité Eau">
+            </div>
+<!-- ligne a droite de la carte -->
+            <div class="cote">
+                <div class="card">
+                    <h3 class="legend-titre">Légende</h3>
+                    <div class="legende"> 🟩 Excellente (80-100)</div>
+                    <div class="legende"><span style="opacity:0.7"> 🟩</span> Bonne (65-79)</div>
+                    <div class="legende"> 🟨 Moyenne (50-64)</div>
+                    <div class="legende"> 🟧 Médiocre (35-49)</div>
+                    <div class="legende"> 🟥 Mauvaise (0-34)</div>
+                </div>
+
+                <div class="card">
+                    <h3 class="legend-titre">Explorer par continent</h3>
+                    <p class="legende">Cliquez sur le menu en haut pour voir les détails.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
